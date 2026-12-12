@@ -51,6 +51,7 @@
     .then(function (o) {
       if (o.e) throw new Error(o.e);
       var them = '<script>(' + cai.toString() + ')(' + JSON.stringify(EXEC) + ');<\/script>';
+      them += '<link rel="icon" type="image/png" href="/sumo-32.png"><link rel="apple-touch-icon" href="/sumo-180.png">';
       var html = String(o.html);
       html = /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, function (m) { return m + them; }) : them + html;
       if (!/name=["']viewport/i.test(html)) html = html.replace(/<head[^>]*>/i, function (m) { return m + '<meta name="viewport" content="width=device-width, initial-scale=1">'; });
